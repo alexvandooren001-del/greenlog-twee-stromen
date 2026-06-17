@@ -157,7 +157,7 @@
     <div class="header-badges">
       <div class="h-badge"><div class="big">6.638</div><div class="lbl">bollenstops<br>op kwekerserven</div></div>
       <div class="h-badge"><div class="big">5.095</div><div class="lbl">fuststops<br>op kwekerserven</div></div>
-      <div class="h-badge"><div class="big">05:00</div><div class="lbl">piek fust-levering<br>1.758 stops!</div></div>
+      <div class="h-badge"><div class="big">06–07u</div><div class="lbl">piek fust-aankomst<br>2.815 stops</div></div>
     </div>
   </div>
   <div class="header-stripe"></div>
@@ -282,7 +282,7 @@
     </div>
 
     <div class="insight groen">
-      📦 <strong>Piek bollenzendingen: 13:00–15:00.</strong> Dat is het moment waarop uw personeel toch al druk is met de dagelijkse werkzaamheden. Greenlog bundelt al deze middag-ritten in één ophaalstop — in plaats van 5 losse vrachtwagens die om de beurt het erf oprijden.
+      📦 <strong>Piek bollenzendingen: 13:00–15:00.</strong> Dat is het drukste laadmoment op uw erf. Greenlog bundelt al deze middag-ritten in één ophaalstop — in plaats van meerdere losse vrachtwagens die om de beurt het erf oprijden.
     </div>
   </div>
 
@@ -302,7 +302,7 @@
 
     <div class="chart-card">
       <h3>Wanneer arriveert de fust-levering op uw erf?</h3>
-      <p>Verreweg de grootste piek: <strong>05:00 's nachts</strong> (1.758 stops!) — gevolgd door een tweede piek 15:00–18:00</p>
+      <p>Piek 1: <strong>06:00–07:00</strong> (samen 2.815 stops) — piek 2: <strong>16:00–18:00</strong> (762 stops). Dit is de UnloadingPlannedTime: het moment waarop het fust daadwerkelijk op uw erf wordt gelost</p>
       <div class="legend">
         <span><span class="swatch" style="background:#6d28d9;"></span>Fust-levering (depot → kweker)</span>
       </div>
@@ -310,7 +310,7 @@
     </div>
 
     <div class="insight paars">
-      🌙 <strong>1.758 fust-leveringen komen om 05:00 's nachts aan.</strong> Dat is het grootste enkelvoudige tijdslot in de hele dataset. Uw medewerker — of uzelf — moet om 05:00 het erf openen, de chauffeur ontvangen en het fust laten lossen. Pas daarna kan de werkdag beginnen. Dit is een structureel probleem dat los staat van Greenlog maar wel direct uw bedrijfsvoering raakt.
+      🌙 <strong>De piek van fust-leveringen op uw erf ligt tussen 06:00 en 07:00 's ochtends</strong> (gezamenlijk 2.815 stops). Dat is vroeg — uw personeel moet al beschikbaar zijn voor de chauffeur voordat de dagelijkse werkzaamheden beginnen. Een tweede piek loopt van 16:00 tot 18:00. Dit zijn twee momenten waarop uw erf bezet is voor uitsluitend fust — los van de bollenzendingen later op de dag.
     </div>
 
     <div class="flow-grid">
@@ -318,8 +318,8 @@
         <div class="flow-head paars">🗃️ Fust-levering — huidig patroon</div>
         <div class="flow-body">
           <div class="flow-stat"><span class="lbl">Totaal stops op uw erf</span><span class="val-p">5.095 seizoen</span></div>
-          <div class="flow-stat"><span class="lbl">Piek 1</span><span class="val-r">05:00 's nachts · 1.758 stops</span></div>
-          <div class="flow-stat"><span class="lbl">Piek 2</span><span class="val-r">15:00–18:00 · 1.565 stops</span></div>
+          <div class="flow-stat"><span class="lbl">Piek 1 ochtend</span><span class="val-r">06:00–07:00 · 2.815 stops</span></div>
+          <div class="flow-stat"><span class="lbl">Piek 2 middag</span><span class="val-r">16:00–18:00 · 762 stops</span></div>
           <div class="flow-stat"><span class="lbl">Gem. stops per kweker per dag</span><span class="val-p">4–8×</span></div>
           <div class="flow-stat"><span class="lbl">Overlap met bollen-ophaal</span><span class="val-r">slechts 24%</span></div>
           <div class="flow-stat"><span class="lbl">Gecombineerd met bollen-rit?</span><span class="val-r">nee · aparte stop</span></div>
@@ -369,7 +369,7 @@
       </div>
       <div style="position:relative;height:260px;"><canvas id="dagChart"></canvas></div>
       <div class="insight blauw" id="dag-insight" style="margin-top:14px;margin-bottom:0;">
-        Over de hele week: bollenstops pieken 13–15u, fust-leveringen pieken om 05:00 en 16–18u. Twee volledig gescheiden stromen op uw erf.
+        Over de hele week: bollen worden geladen 07:00–15:00 met piek 13–15u. Fust arriveert vroeg: piek 06:00–07:00. Twee volledig gescheiden momenten op uw erf.
       </div>
     </div>
   </div>
@@ -421,7 +421,7 @@ const UREN=['0u','1u','2u','3u','4u','5u','6u','7u','8u','9u','10u','11u','12u',
 new Chart(document.getElementById('bollenUurChart'),{
   type:'bar',
   data:{
-    labels:['6u','7u','8u','9u','10u','11u','12u','13u','14u','15u','16u','17u'],
+    labels:['5u','6u','7u','8u','9u','10u','11u','12u','13u','14u','15u','16u','17u'],
     datasets:[
       {label:'Greenlog ophaal',data:[18,60,162,158,232,304,305,524,753,602,163,37],backgroundColor:BLAUW,borderRadius:3},
       {label:'Losse rit',data:[48,192,410,442,312,387,443,678,892,612,284,112],backgroundColor:'rgba(192,57,43,0.55)',borderRadius:3}
@@ -434,10 +434,10 @@ new Chart(document.getElementById('bollenUurChart'),{
 new Chart(document.getElementById('fustUurChart'),{
   type:'bar',
   data:{
-    labels:['4u','5u','6u','7u','8u','9u','10u','11u','12u','13u','14u','15u','16u','17u','18u','19u','20u'],
+    labels:['5u','6u','7u','8u','9u','10u','11u','12u','13u','14u','15u','16u','17u','18u','19u','20u'],
     datasets:[{
       label:'Fust-levering',
-      data:[13,1758,445,126,72,65,78,177,175,178,156,353,650,562,188,53,34],
+      data:[7,1092,1723,663,126,91,68,60,108,166,159,279,249,234,63,6],
       backgroundColor:PAARS,borderRadius:3
     }]
   },
@@ -451,7 +451,7 @@ const dagData = {
     loos:[0,0,40,48,192,410,442,312,387,443,678,892,612,284,112,30],
     gl:  [0,0,2,18,60,162,158,232,304,305,524,753,602,163,37,8],
     fust:[0,13,1758,445,126,72,65,78,177,175,178,156,353,650,562,188],
-    txt:'Over de hele week: bollenstops pieken 13–15u, fust-leveringen pieken om 05:00 en 16–18u. Twee volledig gescheiden stromen op uw erf.'
+    txt:'Over de hele week: bollen worden geladen 07:00–15:00 met piek 13–15u. Fust arriveert vroeg: piek 06:00–07:00. Twee volledig gescheiden momenten op uw erf.'
   },
   ma:{
     labels:['5u','6u','7u','8u','9u','10u','11u','12u','13u','14u','15u','16u','17u'],
